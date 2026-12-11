@@ -180,6 +180,8 @@ def tampilkan_hasil(rumus):
 # TAMPILAN WEBSITE
 # =====================================
 
+import streamlit as st
+
 st.set_page_config(
     page_title="SoluCheck",
     page_icon="🧪",
