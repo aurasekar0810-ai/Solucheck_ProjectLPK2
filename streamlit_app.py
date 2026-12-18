@@ -7,160 +7,211 @@ st.set_page_config(
     layout="wide"
 )
 
-# ============================
-# DESAIN WEBSITE
-# ============================
+# =====================================
+# 1. PENGATURAN TAMPILAN
+# =====================================
 
 st.markdown("""
 <style>
 
+/* BACKGROUND */
 .stApp {
-    background-color: #F8F6F0;
-}
-
-header {
-    background-color: transparent;
-}
-
-h1, h2, h3, h4 {
-    color: #24466B;
-}
-
-p {
-    color: #52677E;
+    background-color: #FFFDF8;
 }
 
 /* SIDEBAR */
-
 [data-testid="stSidebar"] {
-    background-color: #DCEBFA;
-    min-width: 280px;
-    max-width: 280px;
-}
-
-[data-testid="stSidebar"] p {
-    color: #24466B;
-    font-size: 18px;
-}
-
-[data-testid="stSidebar"] label {
-    color: #24466B;
-    font-size: 17px !important;
-    font-weight: 600;
+    background-color: #D9ECFF;
+    min-width: 275px;
+    max-width: 275px;
 }
 
 [data-testid="stSidebar"] h1 {
-    font-size: 30px;
-    color: #24466B;
+    color: #203D64;
+    font-size: 32px;
+}
+
+[data-testid="stSidebar"] p {
+    color: #203D64;
+    font-size: 17px;
+}
+
+/* MENU SIDEBAR */
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 12px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background-color: white;
+    padding: 12px 15px;
+    border-radius: 30px;
+    border: 1px solid #E6EDF5;
+    font-size: 16px !important;
+    font-weight: 600;
+    color: #203D64;
+}
+
+/* JUDUL */
+h1, h2, h3, h4 {
+    color: #203D64;
 }
 
 /* TOMBOL */
-
 .stButton > button {
-    background-color: #24466B;
+    background-color: #203D64;
     color: white;
     border-radius: 12px;
     border: none;
     height: 45px;
-    font-size: 16px;
+    font-weight: bold;
 }
 
 .stButton > button:hover {
-    background-color: #416F9D;
+    background-color: #416B99;
     color: white;
 }
 
 /* INPUT */
-
 .stTextInput input {
     border-radius: 12px;
-    border: 1px solid #C7D9EA;
+    border: 1px solid #C8D9EA;
+    background-color: white;
 }
 
 .stSelectbox div[data-baseweb="select"] {
     border-radius: 12px;
 }
 
-/* KARTU */
-
-.kartu {
-    background-color: white;
-    padding: 20px;
-    border-radius: 17px;
-    border: 1px solid #E5EAF0;
-    margin-bottom: 15px;
-}
-
-.kartu-biru {
-    background-color: #DCEBFA;
-    padding: 20px;
-    border-radius: 17px;
-    margin-bottom: 15px;
-}
-
-.kartu-kuning {
-    background-color: #FFF0D7;
-    padding: 20px;
-    border-radius: 17px;
-    margin-bottom: 15px;
-}
-
-.kartu-ungu {
-    background-color: #EBE5F8;
-    padding: 20px;
-    border-radius: 17px;
-    margin-bottom: 15px;
-}
-
-/* HEADER HOME */
-
+/* HERO */
 .hero {
-    background: linear-gradient(120deg, #CBE5FC, #E8F4FF);
+    background-color: #DCEEFF;
     padding: 30px;
-    border-radius: 20px;
-    border: 1px solid #D6E8F7;
+    border-radius: 22px;
+    text-align: center;
     margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: 40px;
-    color: #173B65;
+    font-size: 54px;
+    color: #203D64;
+    margin-bottom: 5px;
 }
 
 .hero p {
-    font-size: 16px;
-    color: #365675;
+    color: #294C70;
+    font-size: 17px;
 }
 
-/* TAMAN */
+/* SUBTITLE */
+.subtitle {
+    background-color: #E4F0FF;
+    padding: 12px;
+    border-radius: 30px;
+    text-align: center;
+    color: #203D64;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
 
-.taman {
+/* KOTAK INFORMASI */
+.info-box {
+    background-color: #FFF4D9;
+    border: 2px solid #F5DFA0;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    color: #29466B;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.card-blue {
+    background-color: #DCEBFF;
+    padding: 22px;
+    border-radius: 22px;
+    text-align: center;
+    min-height: 205px;
+    border: 1px solid #C7DDF6;
+}
+
+.card-peach {
+    background-color: #FFEBD6;
+    padding: 22px;
+    border-radius: 22px;
+    text-align: center;
+    min-height: 205px;
+    border: 1px solid #F5DCC0;
+}
+
+.card-purple {
+    background-color: #EEE6FA;
+    padding: 22px;
+    border-radius: 22px;
+    text-align: center;
+    min-height: 205px;
+    border: 1px solid #DED1F0;
+}
+
+.card-blue h2,
+.card-peach h2,
+.card-purple h2 {
+    font-size: 38px;
+}
+
+.card-blue h3,
+.card-peach h3,
+.card-purple h3 {
+    font-size: 20px;
+    color: #203D64;
+}
+
+/* KARTU HASIL */
+.result-box {
+    background-color: white;
+    border: 1px solid #DCE6EF;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+/* TAMAN BAGIAN BAWAH */
+.garden {
     background: linear-gradient(
         to bottom,
-        #DCEEFF 0%,
-        #EAF5FF 55%,
-        #D8EABF 56%,
-        #BBD99B 100%
+        #EAF5FF 0%,
+        #EAF5FF 35%,
+        #D9EABD 36%,
+        #B9D990 100%
     );
-    padding: 18px;
-    border-radius: 18px;
+    padding: 25px 10px;
+    border-radius: 20px;
     text-align: center;
-    font-size: 25px;
+    margin-top: 30px;
+    font-size: 28px;
 }
 
-/* GARIS */
+.garden p {
+    color: #385C3C;
+    font-size: 17px;
+    font-weight: bold;
+}
 
-hr {
-    border-color: #DCE4EB;
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: #71849A;
+    padding: 15px;
+    font-size: 14px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# ============================
-# DATABASE SENYAWA
-# ============================
+# =====================================
+# 2. DATABASE SENYAWA
+# =====================================
 
 pelarut = [
     "Air (H2O)",
@@ -342,108 +393,102 @@ data_senyawa = {
 }
 
 
-# ============================
-# SIDEBAR
-# ============================
+# =====================================
+# 3. SIDEBAR
+# =====================================
 
 st.sidebar.markdown("# 🧪 SoluCheck")
 st.sidebar.markdown("### your little chemistry space ♡")
 st.sidebar.markdown("---")
 
-st.sidebar.markdown("### 🌼 EXPLORE MENU")
+st.sidebar.markdown("### ✨ EXPLORE MENU")
 
 menu = st.sidebar.radio(
     "Pilih halaman:",
     [
-        "Home",
-        "Solubility Checker",
-        "Solubility Rules",
-        "Compound Library"
-    ]
+        "🏠 Home",
+        "🔍 Solubility Checker",
+        "📖 Solubility Rules",
+        "📚 Compound Library"
+    ],
+    label_visibility="collapsed"
 )
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("🌷 Made for curious minds ✨")
+st.sidebar.markdown("🌼 Made for curious minds")
+st.sidebar.markdown("♡")
 
 
-# ============================
-# HOME
-# ============================
+# =====================================
+# 4. HALAMAN HOME
+# =====================================
 
-if menu == "Home":
+if menu == "🏠 Home":
 
     st.markdown("""
     <div class="hero">
-        <h1>☀️ Welcome to SoluCheck!</h1>
-        <p>Your Little Chemistry Garden 🌼</p>
-        <p>Explore Chemical Compounds and Discover Their Solubility.</p>
-        <p>SoluCheck membantu kamu mengenali ion dan
-        memprediksi kelarutan senyawa kimia!</p>
+        <h1>☀️ SoluCheck</h1>
+        <div class="subtitle">
+            Explore Chemical Compounds and Discover Their Solubility
+        </div>
+        <p>
+            SoluCheck membantu kamu mengenali ion
+            dan memprediksi kelarutan senyawa kimia! ♡
+        </p>
     </div>
     """, unsafe_allow_html=True)
-
-    st.markdown("""
-    <div class="taman">
-        ☁️ &nbsp; ☀️ &nbsp; ☁️
-        <br><br>
-        🌷 &nbsp; 🌿 &nbsp; 🌼 &nbsp; 🌱 &nbsp; 🌻
-        <br>
-        <b style="color:#31583A;">Chemistry can be fun!</b>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("---")
-
-    st.subheader("🌸 Explore SoluCheck")
 
     kolom1, kolom2, kolom3 = st.columns(3)
 
     with kolom1:
         st.markdown("""
-        <div class="kartu-biru">
+        <div class="card-blue">
             <h2>⚗️</h2>
-            <h4>Ion Identification</h4>
-            <p>Mengenali kation dan anion pada senyawa ionik.</p>
+            <h3>Ion Identification</h3>
+            <p>Mengenali kation dan anion pada senyawa.</p>
         </div>
         """, unsafe_allow_html=True)
 
     with kolom2:
         st.markdown("""
-        <div class="kartu-kuning">
+        <div class="card-peach">
             <h2>🧪</h2>
-            <h4>Solubility Check</h4>
-            <p>Melihat prediksi kelarutan senyawa dalam pelarut.</p>
+            <h3>Solubility Check</h3>
+            <p>Melihat prediksi kelarutan senyawa.</p>
         </div>
         """, unsafe_allow_html=True)
 
     with kolom3:
         st.markdown("""
-        <div class="kartu-ungu">
-            <h2>📚</h2>
-            <h4>Compound Library</h4>
+        <div class="card-purple">
+            <h2>📖</h2>
+            <h3>Compound Library</h3>
             <p>Menjelajahi daftar senyawa dan informasinya.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("---")
+    st.markdown("""
+    <div class="garden">
+        ☁️ &nbsp; 🌼 &nbsp; ☀️ &nbsp; 🌷
+        <br><br>
+        🌱 🌼 🌿 🌻 🌱 🌷 🌿 🌼
+        <p>Chemistry can be fun!</p>
+        <p>Learn something new with SoluCheck.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.info(
-        "Tips: Pilih menu Solubility Checker untuk mulai "
-        "memeriksa kelarutan senyawa."
-    )
 
+# =====================================
+# 5. SOLUBILITY CHECKER
+# =====================================
 
-# ============================
-# SOLUBILITY CHECKER
-# ============================
+elif menu == "🔍 Solubility Checker":
 
-elif menu == "Solubility Checker":
-
-    st.title("🧪 Solubility Checker")
+    st.title("🔍 Solubility Checker")
 
     st.write(
         "Masukkan rumus kimia senyawa dan pilih pelarut "
-        "untuk melihat hasil prediksi kelarutannya."
+        "untuk melihat informasi kelarutannya."
     )
 
     st.markdown("---")
@@ -470,7 +515,6 @@ elif menu == "Solubility Checker":
         rumus = rumus.replace("₇", "7")
         rumus = rumus.replace("₈", "8")
         rumus = rumus.replace("₉", "9")
-
         rumus = rumus.strip()
 
         if rumus in data_senyawa:
@@ -480,35 +524,26 @@ elif menu == "Solubility Checker":
 
             st.success("Senyawa berhasil ditemukan!")
 
-            st.markdown("### Informasi Senyawa")
+            st.markdown("### 🧪 Informasi Senyawa")
 
-            kolom1, kolom2 = st.columns(2)
-
-            with kolom1:
-                st.markdown('<div class="kartu-biru">', unsafe_allow_html=True)
-                st.write("**Nama Senyawa**")
-                st.subheader(senyawa["nama"])
-                st.write("Rumus:", rumus)
-                st.markdown("</div>", unsafe_allow_html=True)
-
-            with kolom2:
-                st.markdown('<div class="kartu-kuning">', unsafe_allow_html=True)
-                st.write("**Jenis Senyawa**")
-                st.subheader(senyawa["jenis"])
-                st.markdown("</div>", unsafe_allow_html=True)
+            st.markdown('<div class="result-box">', unsafe_allow_html=True)
+            st.write("**Nama senyawa:**", senyawa["nama"])
+            st.write("**Rumus kimia:**", rumus)
+            st.write("**Jenis senyawa:**", senyawa["jenis"])
+            st.markdown("</div>", unsafe_allow_html=True)
 
             if senyawa["jenis"] == "Senyawa ionik":
 
-                kolom3, kolom4 = st.columns(2)
+                kolom1, kolom2 = st.columns(2)
 
-                with kolom3:
-                    st.markdown('<div class="kartu">', unsafe_allow_html=True)
+                with kolom1:
+                    st.markdown('<div class="result-box">', unsafe_allow_html=True)
                     st.write("**Kation**")
                     st.subheader(senyawa["kation"])
                     st.markdown("</div>", unsafe_allow_html=True)
 
-                with kolom4:
-                    st.markdown('<div class="kartu">', unsafe_allow_html=True)
+                with kolom2:
+                    st.markdown('<div class="result-box">', unsafe_allow_html=True)
                     st.write("**Anion**")
                     st.subheader(senyawa["anion"])
                     st.markdown("</div>", unsafe_allow_html=True)
@@ -519,11 +554,9 @@ elif menu == "Solubility Checker":
             st.markdown("---")
             st.subheader("🌼 Hasil Prediksi Kelarutan")
 
-            st.markdown('<div class="kartu-biru">', unsafe_allow_html=True)
-
-            st.write("**Pelarut yang dipilih:**", pilihan_pelarut)
+            st.markdown('<div class="result-box">', unsafe_allow_html=True)
+            st.write("**Pelarut:**", pilihan_pelarut)
             st.subheader(hasil)
-
             st.markdown("</div>", unsafe_allow_html=True)
 
             if hasil == "Data belum tersedia":
@@ -534,54 +567,53 @@ elif menu == "Solubility Checker":
 
         else:
             st.error(
-                "Senyawa tidak ditemukan dalam database. "
+                "Senyawa tidak ditemukan. "
                 "Silakan periksa kembali rumus kimia."
             )
 
 
-# ============================
-# SOLUBILITY RULES
-# ============================
+# =====================================
+# 6. SOLUBILITY RULES
+# =====================================
 
-elif menu == "Solubility Rules":
+elif menu == "📖 Solubility Rules":
 
-    st.title("📚 Solubility Rules")
+    st.title("📖 Solubility Rules")
 
     st.write(
-        "Berikut merupakan aturan umum kelarutan "
-        "senyawa ionik dalam air."
+        "Aturan umum untuk memprediksi kelarutan senyawa ionik dalam air."
     )
 
     st.markdown("---")
 
     st.markdown("""
-    <div class="kartu-biru">
-        <h4>1. Golongan IA</h4>
-        <p>Garam yang mengandung ion golongan IA umumnya larut.</p>
+    <div class="card-blue">
+        <h3>1. Golongan IA</h3>
+        <p>Garam yang mengandung ion golongan IA umumnya larut dalam air.</p>
     </div>
 
-    <div class="kartu-kuning">
-        <h4>2. Nitrat (NO3-)</h4>
+    <div class="card-peach">
+        <h3>2. Nitrat (NO3-)</h3>
         <p>Semua garam nitrat umumnya larut dalam air.</p>
     </div>
 
-    <div class="kartu-ungu">
-        <h4>3. Klorida (Cl-)</h4>
+    <div class="card-purple">
+        <h3>3. Klorida (Cl-)</h3>
         <p>Sebagian besar garam klorida larut, kecuali beberapa senyawa seperti AgCl.</p>
     </div>
 
-    <div class="kartu-biru">
-        <h4>4. Sulfat (SO4 2-)</h4>
-        <p>Sebagian besar garam sulfat larut, dengan beberapa pengecualian seperti BaSO4.</p>
+    <div class="card-blue">
+        <h3>4. Sulfat (SO4 2-)</h3>
+        <p>Sebagian besar garam sulfat larut, dengan pengecualian seperti BaSO4.</p>
     </div>
 
-    <div class="kartu-kuning">
-        <h4>5. Karbonat (CO3 2-)</h4>
+    <div class="card-peach">
+        <h3>5. Karbonat (CO3 2-)</h3>
         <p>Sebagian besar garam karbonat tidak larut, kecuali garam golongan IA dan NH4+.</p>
     </div>
 
-    <div class="kartu-ungu">
-        <h4>6. Hidroksida (OH-)</h4>
+    <div class="card-purple">
+        <h3>6. Hidroksida (OH-)</h3>
         <p>Sebagian besar hidroksida tidak larut, kecuali hidroksida golongan IA.</p>
     </div>
     """, unsafe_allow_html=True)
@@ -592,13 +624,13 @@ elif menu == "Solubility Rules":
     )
 
 
-# ============================
-# COMPOUND LIBRARY
-# ============================
+# =====================================
+# 7. COMPOUND LIBRARY
+# =====================================
 
-elif menu == "Compound Library":
+elif menu == "📚 Compound Library":
 
-    st.title("📖 Compound Library")
+    st.title("📚 Compound Library")
 
     st.write(
         "Cari dan pelajari senyawa yang tersedia dalam database SoluCheck."
@@ -608,7 +640,7 @@ elif menu == "Compound Library":
 
     pencarian = st.text_input(
         "Cari senyawa:",
-        placeholder="Masukkan nama atau rumus kimia..."
+        placeholder="Contoh: Natrium Klorida atau NaCl"
     )
 
     jumlah = 0
@@ -622,32 +654,32 @@ elif menu == "Compound Library":
 
             jumlah = jumlah + 1
 
-            st.markdown('<div class="kartu">', unsafe_allow_html=True)
+            with st.container(border=True):
 
-            st.subheader("🧪 " + nama)
+                st.subheader("🧪 " + nama)
 
-            st.write("**Rumus kimia:**", rumus)
-            st.write("**Jenis senyawa:**", senyawa["jenis"])
-            st.write(
-                "**Kelarutan dalam air:**",
-                senyawa["kelarutan"]["Air (H2O)"]
-            )
+                st.write("**Rumus kimia:**", rumus)
+                st.write("**Jenis senyawa:**", senyawa["jenis"])
 
-            st.write("**Keterangan:**", senyawa["keterangan"])
+                st.write(
+                    "**Kelarutan dalam air:**",
+                    senyawa["kelarutan"]["Air (H2O)"]
+                )
 
-            st.markdown("</div>", unsafe_allow_html=True)
+                st.write("**Keterangan:**", senyawa["keterangan"])
 
     if jumlah == 0:
         st.warning("Senyawa tidak ditemukan dalam database.")
 
 
-# ============================
-# FOOTER
-# ============================
+# =====================================
+# 8. FOOTER
+# =====================================
 
 st.markdown("---")
 
-st.markdown(
-    "<center><p>🌷 SoluCheck | Your Little Chemistry Garden 🌷</p></center>",
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="footer">
+    🌼 SoluCheck | Your Little Chemistry Space ♡
+</div>
+""", unsafe_allow_html=True)
