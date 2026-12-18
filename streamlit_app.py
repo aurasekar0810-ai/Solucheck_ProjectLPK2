@@ -388,7 +388,7 @@ data_senyawa = {
             "n-Heksana": "Tidak larut"
         },
         "keterangan": "Glukosa memiliki banyak gugus hidroksil sehingga mudah berinteraksi dengan air."
-    
+    },
     "Na2CO3": {
         "nama": "Natrium Karbonat",
         "jenis": "Senyawa ionik",
