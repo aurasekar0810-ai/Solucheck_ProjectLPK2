@@ -789,6 +789,6 @@ st.markdown("---")
 
 st.markdown("""
 <div class="footer">
-    🌼 SoluCheck | Your Little Chemistry Space ♡
+    🌼 SoluCheck | Project LPK Kelompok 2
 </div>
 """, unsafe_allow_html=True)
