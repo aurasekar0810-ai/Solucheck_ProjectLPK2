@@ -388,7 +388,119 @@ data_senyawa = {
             "n-Heksana": "Tidak larut"
         },
         "keterangan": "Glukosa memiliki banyak gugus hidroksil sehingga mudah berinteraksi dengan air."
+    
+    "Na2CO3": {
+        "nama": "Natrium Karbonat",
+        "jenis": "Senyawa ionik",
+        "kation": "Na+",
+        "anion": "CO3 2-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Data belum tersedia",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Natrium karbonat merupakan garam karbonat yang larut dalam air."
+    },
+
+    "NH4Cl": {
+        "nama": "Amonium Klorida",
+        "jenis": "Senyawa ionik",
+        "kation": "NH4+",
+        "anion": "Cl-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Amonium klorida merupakan garam amonium yang larut dalam air."
+    },
+
+    "PbI2": {
+        "nama": "Timbal(II) Iodida",
+        "jenis": "Senyawa ionik",
+        "kation": "Pb2+",
+        "anion": "I-",
+        "kelarutan": {
+            "Air (H2O)": "Tidak larut",
+            "Etanol": "Data belum tersedia",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Timbal(II) iodida memiliki kelarutan rendah dalam air."
+    },
+
+    "Mg(OH)2": {
+        "nama": "Magnesium Hidroksida",
+        "jenis": "Senyawa ionik",
+        "kation": "Mg2+",
+        "anion": "OH-",
+        "kelarutan": {
+            "Air (H2O)": "Tidak larut",
+            "Etanol": "Tidak larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Magnesium hidroksida merupakan basa yang sukar larut dalam air."
+    },
+
+    "FeCl3": {
+        "nama": "Besi(III) Klorida",
+        "jenis": "Senyawa ionik",
+        "kation": "Fe3+",
+        "anion": "Cl-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Besi(III) klorida merupakan garam klorida yang larut dalam air."
+    },
+
+    "CH3COONa": {
+        "nama": "Natrium Asetat",
+        "jenis": "Senyawa ionik",
+        "kation": "Na+",
+        "anion": "CH3COO-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Natrium asetat merupakan garam natrium yang larut dalam air."
+    },
+
+    "C10H8": {
+        "nama": "Naftalena",
+        "jenis": "Senyawa molekuler",
+        "kation": "-",
+        "anion": "-",
+        "kelarutan": {
+            "Air (H2O)": "Tidak larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Larut",
+            "n-Heksana": "Larut"
+        },
+        "keterangan": "Naftalena merupakan senyawa nonpolar yang lebih mudah larut dalam pelarut organik nonpolar."
+    },
+
+    "C7H6O2": {
+        "nama": "Asam Benzoat",
+        "jenis": "Senyawa molekuler",
+        "kation": "-",
+        "anion": "-",
+        "kelarutan": {
+            "Air (H2O)": "Sedikit larut",
+            "Etanol": "Larut",
+            "Aseton": "Larut",
+            "n-Heksana": "Data belum tersedia"
+        },
+        "keterangan": "Asam benzoat memiliki kelarutan terbatas dalam air dan lebih mudah larut dalam beberapa pelarut organik."
     }
+}
 
 }
 
