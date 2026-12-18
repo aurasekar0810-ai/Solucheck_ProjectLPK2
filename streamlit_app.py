@@ -1,323 +1,282 @@
-# =====================================
-# SOLUCHECK - DATABASE SENYAWA
-# =====================================
+st.set_page_config(page_title="SoluCheck", page_icon="🧪")
 
-senyawa = {
+# JUDUL APLIKASI
+st.title("🧪 SoluCheck")
+st.write("Website Identifikasi Ion dan Prediksi Kelarutan Senyawa")
+st.write("SoluCheck membantu pengguna mengenali senyawa dan mengetahui sifat kelarutannya dalam beberapa pelarut.")
+
+# PILIHAN PELARUT
+pelarut = ["Air (H2O)", "Etanol", "Aseton", "n-Heksana"]
+
+# DATA SENYAWA
+data_senyawa = {
     "NaCl": {
-        "nama": "Natrium klorida",
-        "kation": "Na⁺ (Natrium)",
-        "anion": "Cl⁻ (Klorida)",
-        "kategori": "Larut",
-        "aturan": "Sebagian besar garam klorida larut dalam air. NaCl termasuk senyawa yang mudah larut.",
-        "contoh": ["KCl", "NH₄Cl", "NaBr"]
+        "nama": "Natrium Klorida",
+        "jenis": "Senyawa ionik",
+        "kation": "Na+",
+        "anion": "Cl-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Sedikit larut",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "NaCl merupakan senyawa ionik yang mudah larut dalam air."
     },
+
     "KNO3": {
-        "nama": "Kalium nitrat",
-        "kation": "K⁺ (Kalium)",
-        "anion": "NO₃⁻ (Nitrat)",
-        "kategori": "Larut",
-        "aturan": "Semua garam nitrat umumnya larut dalam air.",
-        "contoh": ["NaNO₃", "AgNO₃", "Ca(NO₃)₂"]
+        "nama": "Kalium Nitrat",
+        "jenis": "Senyawa ionik",
+        "kation": "K+",
+        "anion": "NO3-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Semua garam nitrat pada umumnya larut dalam air."
     },
+
     "AgCl": {
-        "nama": "Perak klorida",
-        "kation": "Ag⁺ (Perak)",
-        "anion": "Cl⁻ (Klorida)",
-        "kategori": "Sukar larut",
-        "aturan": "Sebagian besar klorida larut, tetapi AgCl merupakan salah satu pengecualiannya.",
-        "contoh": ["PbCl₂", "Hg₂Cl₂"]
+        "nama": "Perak Klorida",
+        "jenis": "Senyawa ionik",
+        "kation": "Ag+",
+        "anion": "Cl-",
+        "kelarutan": {
+            "Air (H2O)": "Tidak larut",
+            "Etanol": "Data belum tersedia",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "AgCl merupakan pengecualian dari aturan umum garam klorida."
     },
+
     "BaSO4": {
-        "nama": "Barium sulfat",
-        "kation": "Ba²⁺ (Barium)",
-        "anion": "SO₄²⁻ (Sulfat)",
-        "kategori": "Sukar larut",
-        "aturan": "Sebagian besar sulfat larut, tetapi BaSO₄ termasuk pengecualian.",
-        "contoh": ["PbSO₄", "SrSO₄"]
+        "nama": "Barium Sulfat",
+        "jenis": "Senyawa ionik",
+        "kation": "Ba2+",
+        "anion": "SO4 2-",
+        "kelarutan": {
+            "Air (H2O)": "Tidak larut",
+            "Etanol": "Data belum tersedia",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "BaSO4 termasuk pengecualian garam sulfat yang sukar larut."
     },
+
     "CaCO3": {
-        "nama": "Kalsium karbonat",
-        "kation": "Ca²⁺ (Kalsium)",
-        "anion": "CO₃²⁻ (Karbonat)",
-        "kategori": "Sukar larut",
-        "aturan": "Sebagian besar garam karbonat sukar larut, kecuali garam dari logam alkali dan amonium.",
-        "contoh": ["MgCO₃", "BaCO₃"]
+        "nama": "Kalsium Karbonat",
+        "jenis": "Senyawa ionik",
+        "kation": "Ca2+",
+        "anion": "CO3 2-",
+        "kelarutan": {
+            "Air (H2O)": "Tidak larut",
+            "Etanol": "Tidak larut",
+            "Aseton": "Tidak larut",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Sebagian besar garam karbonat tidak larut dalam air."
     },
-    "Na2CO3": {
-        "nama": "Natrium karbonat",
-        "kation": "Na⁺ (Natrium)",
-        "anion": "CO₃²⁻ (Karbonat)",
-        "kategori": "Larut",
-        "aturan": "Garam karbonat umumnya sukar larut, tetapi garam logam alkali seperti natrium karbonat larut.",
-        "contoh": ["K₂CO₃", "(NH₄)₂CO₃"]
-    },
-    "NH4Cl": {
-        "nama": "Amonium klorida",
-        "kation": "NH₄⁺ (Amonium)",
-        "anion": "Cl⁻ (Klorida)",
-        "kategori": "Larut",
-        "aturan": "Sebagian besar garam amonium dan klorida larut dalam air.",
-        "contoh": ["NH₄NO₃", "NH₄Br"]
-    },
-    "PbI2": {
-        "nama": "Timbal(II) iodida",
-        "kation": "Pb²⁺ (Timbal)",
-        "anion": "I⁻ (Iodida)",
-        "kategori": "Sukar larut",
-        "aturan": "Sebagian besar iodida larut, tetapi PbI₂ termasuk pengecualian.",
-        "contoh": ["AgI", "Hg₂I₂"]
-    },
-    "Mg(OH)2": {
-        "nama": "Magnesium hidroksida",
-        "kation": "Mg²⁺ (Magnesium)",
-        "anion": "OH⁻ (Hidroksida)",
-        "kategori": "Sukar larut",
-        "aturan": "Sebagian besar hidroksida sukar larut dalam air. Mg(OH)₂ termasuk senyawa yang sukar larut.",
-        "contoh": ["Al(OH)₃", "Fe(OH)₃"]
-    },
+
     "NaOH": {
-        "nama": "Natrium hidroksida",
-        "kation": "Na⁺ (Natrium)",
-        "anion": "OH⁻ (Hidroksida)",
-        "kategori": "Larut",
-        "aturan": "Hidroksida logam alkali seperti NaOH larut dalam air.",
-        "contoh": ["KOH", "LiOH"]
+        "nama": "Natrium Hidroksida",
+        "jenis": "Senyawa ionik",
+        "kation": "Na+",
+        "anion": "OH-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "NaOH merupakan basa kuat yang mudah larut dalam air."
     },
+
     "Ca(OH)2": {
-        "nama": "Kalsium hidroksida",
-        "kation": "Ca²⁺ (Kalsium)",
-        "anion": "OH⁻ (Hidroksida)",
-        "kategori": "Sedikit larut",
-        "aturan": "Sebagian besar hidroksida sukar larut. Ca(OH)₂ memiliki kelarutan terbatas dalam air.",
-        "contoh": ["Sr(OH)₂", "Ba(OH)₂"]
+        "nama": "Kalsium Hidroksida",
+        "jenis": "Senyawa ionik",
+        "kation": "Ca2+",
+        "anion": "OH-",
+        "kelarutan": {
+            "Air (H2O)": "Sedikit larut",
+            "Etanol": "Tidak larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Ca(OH)2 memiliki kelarutan yang terbatas dalam air."
     },
+
     "CuSO4": {
-        "nama": "Tembaga(II) sulfat",
-        "kation": "Cu²⁺ (Tembaga)",
-        "anion": "SO₄²⁻ (Sulfat)",
-        "kategori": "Larut",
-        "aturan": "Sebagian besar garam sulfat larut. CuSO₄ termasuk garam sulfat yang larut.",
-        "contoh": ["Na₂SO₄", "MgSO₄"]
+        "nama": "Tembaga(II) Sulfat",
+        "jenis": "Senyawa ionik",
+        "kation": "Cu2+",
+        "anion": "SO4 2-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "CuSO4 merupakan garam sulfat yang larut dalam air."
     },
-    "FeCl3": {
-        "nama": "Besi(III) klorida",
-        "kation": "Fe³⁺ (Besi)",
-        "anion": "Cl⁻ (Klorida)",
-        "kategori": "Larut",
-        "aturan": "Sebagian besar garam klorida larut dalam air. FeCl₃ termasuk senyawa yang larut.",
-        "contoh": ["AlCl₃", "CaCl₂"]
-    },
-    "CH3COONa": {
-        "nama": "Natrium asetat",
-        "kation": "Na⁺ (Natrium)",
-        "anion": "CH₃COO⁻ (Asetat)",
-        "kategori": "Larut",
-        "aturan": "Garam asetat umumnya larut dalam air.",
-        "contoh": ["CH₃COOK", "CH₃COONH₄"]
-    },
+
     "KI": {
-        "nama": "Kalium iodida",
-        "kation": "K⁺ (Kalium)",
-        "anion": "I⁻ (Iodida)",
-        "kategori": "Larut",
-        "aturan": "Sebagian besar garam iodida larut. Pengecualian tertentu antara lain garam perak dan timbal.",
-        "contoh": ["NaI", "LiI"]
+        "nama": "Kalium Iodida",
+        "jenis": "Senyawa ionik",
+        "kation": "K+",
+        "anion": "I-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Garam yang mengandung ion logam alkali pada umumnya larut dalam air."
+    },
+
+    "I2": {
+        "nama": "Iodin",
+        "jenis": "Senyawa molekuler",
+        "kation": "-",
+        "anion": "-",
+        "kelarutan": {
+            "Air (H2O)": "Sedikit larut",
+            "Etanol": "Larut",
+            "Aseton": "Larut",
+            "n-Heksana": "Larut"
+        },
+        "keterangan": "Iodin merupakan senyawa nonpolar yang lebih mudah larut dalam pelarut organik tertentu."
+    },
+
+    "C12H22O11": {
+        "nama": "Sukrosa",
+        "jenis": "Senyawa molekuler",
+        "kation": "-",
+        "anion": "-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Tidak larut",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Sukrosa memiliki banyak gugus hidroksil sehingga mudah berinteraksi dengan air."
+    },
+
+    "C6H12O6": {
+        "nama": "Glukosa",
+        "jenis": "Senyawa molekuler",
+        "kation": "-",
+        "anion": "-",
+        "kelarutan": {
+            "Air (H2O)": "Larut",
+            "Etanol": "Sedikit larut",
+            "Aseton": "Data belum tersedia",
+            "n-Heksana": "Tidak larut"
+        },
+        "keterangan": "Glukosa memiliki banyak gugus hidroksil yang dapat membentuk ikatan hidrogen dengan air."
     }
 }
 
-# =====================================
-# FUNGSI PROGRAM
-# =====================================
 
-def normalisasi_rumus(rumus):
-    """Menghilangkan spasi dan mengubah subskrip menjadi angka biasa."""
-    subskrip = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
-    return rumus.strip().translate(subskrip)
-
-
-def cek_kelarutan(rumus):
-    return senyawa.get(rumus)
-
-
-def tampilkan_hasil(rumus):
-    hasil = cek_kelarutan(rumus)
-
-    if hasil is not None:
-        st.success("Senyawa ditemukan dalam database!")
-
-        st.subheader(hasil["nama"])
-
-        col1, col2 = st.columns(2)
-        with col1:
-            st.metric("Kation", hasil["kation"])
-        with col2:
-            st.metric("Anion", hasil["anion"])
-
-        st.markdown("### Hasil Prediksi")
-        if hasil["kategori"] == "Larut":
-            st.success("Kategori: " + hasil["kategori"])
-        elif hasil["kategori"] == "Sedikit larut":
-            st.warning("Kategori: " + hasil["kategori"])
-        else:
-            st.error("Kategori: " + hasil["kategori"])
-
-        st.markdown("### Penjelasan Aturan Kelarutan")
-        st.write(hasil["aturan"])
-
-        st.markdown("### Contoh Senyawa Serupa")
-        for contoh in hasil["contoh"]:
-            st.write("- " + contoh)
-
-    else:
-        st.warning("Data senyawa belum tersedia.")
-        st.info(
-            "Silakan masukkan rumus kimia yang tersedia dalam database "
-            "atau hubungi pengelola untuk penambahan data."
-        )
-
-
-# =====================================
-# TAMPILAN WEBSITE
-# =====================================
-
-import streamlit as st
-
-st.set_page_config(
-    page_title="SoluCheck",
-    page_icon="🧪",
-    layout="wide"
-)
-
-st.markdown("""
-<style>
-.main {
-    background-color: #f7f9fc;
-}
-h1, h2, h3 {
-    color: #17365d;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.sidebar.title("🧪 SoluCheck")
-st.sidebar.caption("Understand Solubility, Simplify Chemistry")
-
+# MENU APLIKASI
 menu = st.sidebar.radio(
-    "Menu Navigasi",
+    "Pilih Menu",
     ["Home", "Solubility Checker", "Solubility Rules", "Compound Library"]
 )
 
-# =====================================
-# HOME
-# =====================================
 
+# MENU HOME
 if menu == "Home":
-
-    st.title("🧪 Welcome to SoluCheck!")
-    st.subheader("Understand Solubility, Simplify Chemistry")
-
-    st.write(
-        "SoluCheck merupakan website edukasi kimia yang membantu "
-        "pengguna mengenali ion dan memprediksi kelarutan senyawa "
-        "ionik berdasarkan aturan kelarutan dalam air."
-    )
-
-    st.info(
-        "Masukkan rumus kimia senyawa untuk mengetahui "
-        "identitas ion dan kategori kelarutannya."
-    )
-
-    st.markdown("### Apa yang bisa dilakukan di SoluCheck?")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown("### 🔍")
-        st.write("Identifikasi ion")
-        st.caption("Mengenali kation dan anion senyawa.")
-
-    with col2:
-        st.markdown("### 💧")
-        st.write("Prediksi kelarutan")
-        st.caption("Mengetahui kategori kelarutan senyawa.")
-
-    with col3:
-        st.markdown("### 📚")
-        st.write("Belajar aturan")
-        st.caption("Memahami dasar aturan kelarutan.")
+    st.header("Selamat Datang di SoluCheck!")
+    st.write("SoluCheck merupakan aplikasi sederhana untuk membantu mempelajari identifikasi ion dan kelarutan senyawa.")
+    st.subheader("Fitur Aplikasi")
+    st.write("1. Solubility Checker: mencari informasi kelarutan senyawa.")
+    st.write("2. Solubility Rules: melihat aturan umum kelarutan senyawa ionik dalam air.")
+    st.write("3. Compound Library: melihat daftar senyawa yang tersedia.")
 
 
-# =====================================
-# SOLUBILITY CHECKER
-# =====================================
-
+# MENU SOLUBILITY CHECKER
 elif menu == "Solubility Checker":
+    st.header("Solubility Checker")
 
-    st.title("🔍 Solubility Checker")
-    st.write("Periksa karakteristik kelarutan senyawa ionik dalam air.")
+    rumus = st.text_input("Masukkan rumus kimia senyawa:")
 
-    rumus = st.text_input(
-        "Masukkan rumus kimia senyawa",
-        placeholder="Contoh: NaCl, AgCl, KNO3"
-    )
+    pilihan_pelarut = st.selectbox("Pilih pelarut:", pelarut)
 
-    pelarut = st.selectbox(
-        "Pilih jenis pelarut",
-        ["Air (H₂O)"]
-    )
+    if st.button("Cek Kelarutan"):
 
-    if st.button("Cek Kelarutan", type="primary"):
-        if rumus.strip() == "":
-            st.warning("Silakan masukkan rumus kimia terlebih dahulu.")
+        # Mengubah angka subskrip menjadi angka biasa
+        rumus = rumus.replace("₀", "0")
+        rumus = rumus.replace("₁", "1")
+        rumus = rumus.replace("₂", "2")
+        rumus = rumus.replace("₃", "3")
+        rumus = rumus.replace("₄", "4")
+        rumus = rumus.replace("₅", "5")
+        rumus = rumus.replace("₆", "6")
+        rumus = rumus.replace("₇", "7")
+        rumus = rumus.replace("₈", "8")
+        rumus = rumus.replace("₉", "9")
+
+        rumus = rumus.strip()
+
+        if rumus in data_senyawa:
+            senyawa = data_senyawa[rumus]
+
+            st.success("Senyawa ditemukan!")
+
+            st.write("Nama senyawa:", senyawa["nama"])
+            st.write("Jenis senyawa:", senyawa["jenis"])
+
+            if senyawa["jenis"] == "Senyawa ionik":
+                st.write("Kation:", senyawa["kation"])
+                st.write("Anion:", senyawa["anion"])
+            else:
+                st.write("Kation dan anion: Tidak berlaku untuk senyawa ini.")
+
+            st.subheader("Hasil Prediksi Kelarutan")
+
+            hasil = senyawa["kelarutan"][pilihan_pelarut]
+
+            if hasil == "Data belum tersedia":
+                st.warning("Data kelarutan untuk pelarut ini belum tersedia.")
+            else:
+                st.info("Kelarutan dalam " + pilihan_pelarut + ": " + hasil)
+
+            st.write("Keterangan:", senyawa["keterangan"])
+
         else:
-            rumus_bersih = normalisasi_rumus(rumus)
-            tampilkan_hasil(rumus_bersih)
-
-    st.caption(
-        "Catatan: Prediksi menggunakan database dan aturan kelarutan "
-        "senyawa dalam air, bukan pengukuran kelarutan secara kuantitatif."
-    )
+            st.error("Senyawa tidak ditemukan dalam database.")
 
 
-# =====================================
-# SOLUBILITY RULES
-# =====================================
-
+# MENU SOLUBILITY RULES
 elif menu == "Solubility Rules":
+    st.header("Solubility Rules")
+    st.write("Berikut merupakan aturan umum kelarutan senyawa ionik dalam air.")
 
-    st.title("📚 Solubility Rules")
-    st.write("Beberapa aturan umum kelarutan senyawa ionik dalam air.")
+    st.subheader("Aturan Umum")
+    st.write("1. Semua garam yang mengandung ion golongan IA umumnya larut.")
+    st.write("2. Semua garam nitrat (NO3-) umumnya larut.")
+    st.write("3. Sebagian besar garam klorida (Cl-) larut, kecuali beberapa senyawa seperti AgCl.")
+    st.write("4. Sebagian besar garam sulfat (SO4 2-) larut, kecuali BaSO4 dan beberapa senyawa lainnya.")
+    st.write("5. Sebagian besar garam karbonat (CO3 2-) tidak larut, kecuali garam dari golongan IA dan NH4+.")
+    st.write("6. Sebagian besar hidroksida (OH-) tidak larut, kecuali hidroksida golongan IA.")
 
-    aturan = {
-        "Nitrat (NO₃⁻)": "Garam nitrat umumnya larut dalam air.",
-        "Asetat (CH₃COO⁻)": "Garam asetat umumnya larut dalam air.",
-        "Klorida (Cl⁻)": "Umumnya larut, dengan beberapa pengecualian seperti AgCl dan PbCl₂.",
-        "Sulfat (SO₄²⁻)": "Umumnya larut, dengan pengecualian seperti BaSO₄ dan PbSO₄.",
-        "Karbonat (CO₃²⁻)": "Umumnya sukar larut, kecuali garam logam alkali dan amonium.",
-        "Hidroksida (OH⁻)": "Umumnya sukar larut, kecuali beberapa hidroksida seperti NaOH dan KOH.",
-        "Iodida (I⁻)": "Umumnya larut, dengan pengecualian seperti AgI dan PbI₂."
-    }
-
-    for ion, penjelasan in aturan.items():
-        with st.expander(ion):
-            st.write(penjelasan)
+    st.warning("Aturan ini digunakan untuk memprediksi kelarutan dalam air, bukan untuk semua jenis pelarut.")
 
 
-# =====================================
-# COMPOUND LIBRARY
-# =====================================
-
+# MENU COMPOUND LIBRARY
 elif menu == "Compound Library":
+    st.header("Compound Library")
 
-    st.title("📖 Compound Library")
-    st.write("Daftar senyawa yang tersedia dalam database SoluCheck.")
+    pencarian = st.text_input("Cari nama atau rumus senyawa:")
 
-    for rumus, data in senyawa.items():
-        with st.expander(rumus + " - " + data["nama"]):
-            st.write("Kation:", data["kation"])
-            st.write("Anion:", data["anion"])
-            st.write("Kategori kelarutan:", data["kategori"])
-            st.write("Aturan:", data["aturan"])
-            st.write("Contoh serupa:", ", ".join(data["contoh"]))
+    for rumus in data_senyawa:
+        nama = data_senyawa[rumus]["nama"]
 
-    st.caption("Jumlah senyawa dalam database: " + str(len(senyawa)))
+        if pencarian.lower() in nama.lower() or pencarian.lower() in rumus.lower():
+            st.write("**" + nama + " (" + rumus + ")**")
+            st.write("Jenis:", data_senyawa[rumus]["jenis"])
+            st.write("Kelarutan dalam air:", data_senyawa[rumus]["kelarutan"]["Air (H2O)"])
+            st.write("---")
