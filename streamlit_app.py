@@ -587,7 +587,9 @@ if menu == "🏠 Home":
     """, unsafe_allow_html=True)
 
 
+# =====================================
 # PILIH SENYAWA
+# =====================================
 daftar_senyawa = []
 
 for rumus in data_senyawa:
