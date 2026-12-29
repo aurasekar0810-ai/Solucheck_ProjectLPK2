@@ -587,99 +587,76 @@ if menu == "🏠 Home":
     """, unsafe_allow_html=True)
 
 
-# =====================================
-# 5. SOLUBILITY CHECKER
-# =====================================
+# PILIH SENYAWA
+daftar_senyawa = []
 
-elif menu == "🔍 Solubility Checker":
+for rumus in data_senyawa:
+    nama = data_senyawa[rumus]["nama"]
+    pilihan = nama + " (" + rumus + ")"
+    daftar_senyawa.append(pilihan)
 
-    st.title("🔍 Solubility Checker")
+pilihan_senyawa = st.selectbox(
+    "Pilih nama senyawa:",
+    daftar_senyawa
+)
 
-    st.write(
-        "Masukkan rumus kimia senyawa dan pilih pelarut "
-        "untuk melihat informasi kelarutannya."
-    )
+# PILIH PELARUT
+pilihan_pelarut = st.selectbox(
+    "Pilih pelarut:",
+    pelarut
+)
 
-    st.markdown("---")
+if st.button("🔍 Cek Kelarutan", use_container_width=True):
 
-    rumus = st.text_input(
-        "Masukkan rumus kimia:",
-        placeholder="Contoh: NaCl atau KNO3"
-    )
+    rumus = pilihan_senyawa.split("(")[-1].replace(")", "")
 
-    pilihan_pelarut = st.selectbox(
-        "Pilih pelarut:",
-        pelarut
-    )
+    if rumus in data_senyawa:
 
-    if st.button("🔍 Cek Kelarutan", use_container_width=True):
+        senyawa = data_senyawa[rumus]
+        hasil = senyawa["kelarutan"][pilihan_pelarut]
 
-        rumus = rumus.replace("₀", "0")
-        rumus = rumus.replace("₁", "1")
-        rumus = rumus.replace("₂", "2")
-        rumus = rumus.replace("₃", "3")
-        rumus = rumus.replace("₄", "4")
-        rumus = rumus.replace("₅", "5")
-        rumus = rumus.replace("₆", "6")
-        rumus = rumus.replace("₇", "7")
-        rumus = rumus.replace("₈", "8")
-        rumus = rumus.replace("₉", "9")
-        rumus = rumus.strip()
+        st.success("Senyawa berhasil ditemukan!")
 
-        if rumus in data_senyawa:
+        st.markdown("### 🧪 Informasi Senyawa")
 
-            senyawa = data_senyawa[rumus]
-            hasil = senyawa["kelarutan"][pilihan_pelarut]
+        st.markdown('<div class="result-box">', unsafe_allow_html=True)
+        st.write("**Nama senyawa:**", senyawa["nama"])
+        st.write("**Rumus kimia:**", rumus)
+        st.write("**Jenis senyawa:**", senyawa["jenis"])
+        st.markdown("</div>", unsafe_allow_html=True)
 
-            st.success("Senyawa berhasil ditemukan!")
+        if senyawa["jenis"] == "Senyawa ionik":
 
-            st.markdown("### 🧪 Informasi Senyawa")
+            kolom1, kolom2 = st.columns(2)
 
-            st.markdown('<div class="result-box">', unsafe_allow_html=True)
-            st.write("**Nama senyawa:**", senyawa["nama"])
-            st.write("**Rumus kimia:**", rumus)
-            st.write("**Jenis senyawa:**", senyawa["jenis"])
-            st.markdown("</div>", unsafe_allow_html=True)
+            with kolom1:
+                st.markdown('<div class="result-box">', unsafe_allow_html=True)
+                st.write("**Kation**")
+                st.subheader(senyawa["kation"])
+                st.markdown("</div>", unsafe_allow_html=True)
 
-            if senyawa["jenis"] == "Senyawa ionik":
-
-                kolom1, kolom2 = st.columns(2)
-
-                with kolom1:
-                    st.markdown('<div class="result-box">', unsafe_allow_html=True)
-                    st.write("**Kation**")
-                    st.subheader(senyawa["kation"])
-                    st.markdown("</div>", unsafe_allow_html=True)
-
-                with kolom2:
-                    st.markdown('<div class="result-box">', unsafe_allow_html=True)
-                    st.write("**Anion**")
-                    st.subheader(senyawa["anion"])
-                    st.markdown("</div>", unsafe_allow_html=True)
-
-            else:
-                st.info("Kation dan anion tidak berlaku untuk senyawa molekuler.")
-
-            st.markdown("---")
-            st.subheader("🌼 Hasil Prediksi Kelarutan")
-
-            st.markdown('<div class="result-box">', unsafe_allow_html=True)
-            st.write("**Pelarut:**", pilihan_pelarut)
-            st.subheader(hasil)
-            st.markdown("</div>", unsafe_allow_html=True)
-
-            if hasil == "Data belum tersedia":
-                st.warning("Data kelarutan untuk kombinasi ini belum tersedia.")
-
-            st.write("**Keterangan:**")
-            st.write(senyawa["keterangan"])
+            with kolom2:
+                st.markdown('<div class="result-box">', unsafe_allow_html=True)
+                st.write("**Anion**")
+                st.subheader(senyawa["anion"])
+                st.markdown("</div>", unsafe_allow_html=True)
 
         else:
-            st.error(
-                "Senyawa tidak ditemukan. "
-                "Silakan periksa kembali rumus kimia."
-            )
+            st.info("Kation dan anion tidak berlaku untuk senyawa molekuler.")
 
+        st.markdown("---")
+        st.subheader("🌼 Hasil Prediksi Kelarutan")
+
+        st.markdown('<div class="result-box">', unsafe_allow_html=True)
+        st.write("**Pelarut:**", pilihan_pelarut)
+        st.subheader(hasil)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        if hasil == "Data belum tersedia":
+            st.warning("Data kelarutan untuk kombinasi ini belum tersedia.")
+
+        st.write("**Keterangan:**")
+        st.write(senyawa["keterangan"])
 
 # =====================================
 # 6. SOLUBILITY RULES
